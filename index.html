@@ -21,7 +21,7 @@ button.p{background:var(--acc);border-color:var(--acc);color:#1d1004;font-weight
 button.p:hover{background:#e55f00}
 button.wa{background:var(--wa);border-color:var(--wa);color:#06210f;font-weight:700}
 button.s{padding:4px 10px;font-size:13px}
-input,select{border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:#fff;min-width:0}
+input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:#fff;min-width:0}
 .demo{background:var(--acc);color:#1d1004;padding:7px 14px;font-size:12.5px;text-align:center;font-weight:500}
 .app{display:flex;min-height:calc(100vh - 33px)}
 nav{width:236px;background:#fff;border-right:1px solid var(--line);padding:16px 12px;flex:none}
@@ -70,7 +70,8 @@ details{margin-top:10px;font-size:13px}summary{cursor:pointer;color:var(--mut)}
 .ov{position:fixed;inset:0;background:rgba(36,24,12,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto;z-index:20}
 .md{background:#fff;border-radius:16px;padding:20px;width:min(640px,100%);border-top:6px solid var(--acc)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.f{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}textarea{border:1px solid var(--line);border-radius:10px;padding:8px 11px;font:inherit;width:100%}
+.row>input,.row>select{width:auto}.md.ancho{width:min(820px,100%)}.pt input{min-width:84px}.pt td,.pt th{padding:4px}.pie{position:sticky;bottom:-4vh;background:#fff;border-top:1px solid var(--line);padding:12px 0;margin-top:14px}
+.f{display:flex;min-width:140px;flex-direction:column;gap:4px;margin-bottom:10px}textarea{border:1px solid var(--line);border-radius:10px;padding:8px 11px;font:inherit;width:100%}
 .md h3{margin:12px 0 6px}
 .md h3.sec{margin:18px 0 8px;padding:6px 10px;background:var(--tint);border-radius:8px;border-left:4px solid var(--acc);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
 .kv th{width:34%;text-align:left;font-weight:600;color:var(--mut);vertical-align:top}
@@ -117,7 +118,7 @@ const NEXT={clic:['nuevo','Registrar mensaje recibido',['admin','ventas']],nuevo
 const PAGADOS=['pagado','empacado','enviado'];
 const AFIL=[['AF01','Ana Torres'],['AF02','Luis Mejía'],['AF03','Carla Ruiz']];
 const COM=0.10;
-const KEY='mlpanel-muestra-3';
+const KEY='mlpanel-muestra-4';
 let S, U=null, view='hoy', F={estado:'todos',q:'',inv:'todos',iq:'',cq:'',rr:'todos'};
 
 function seed(){
@@ -151,17 +152,12 @@ function seed(){
 }
 function extras(s){
  const t=n=>new Date(Date.now()-n*36e5).toISOString();
- const mk=(id,nombre,cat,desc,pml,pam,ptt,peso,l,a,h,upc,prov,estado,hrs)=>({id,nombre,marca:'Marca de ejemplo',cat,desc,pml,pam,ptt,peso,l,a,h,upc,prov,riesgo:false,estado,por:'Bodega',fecha:t(hrs),foto:'Carpeta de imágenes / '+nombre.split(' (')[0]});
+ const mk=(id,codigo,nombre,cat,estado,hrs,x)=>({id,codigo,nombre,marca:'Marca de ejemplo',cat,estado,por:'Bodega',fecha:t(hrs),carpeta:nombre.split(' (')[0],...x});
  s.productos=[
-  mk('N-3','Chocolate de mesa 500 g (ejemplo)','Abarrotes','Chocolate en tablillas para preparar en casa.',8.99,10.49,9.49,1.1,9.5,14.5,4,'','Proveedor A','enviado',2),
-  mk('N-2','Té de manzanilla x 20 sobres (ejemplo)','Café y té','Infusión de manzanilla en sobres.',4.99,0,0,0.3,7.5,10,3,'','Proveedor B','enviado',3),
-  mk('N-1','Aceite de coco 16 oz (ejemplo)','Cuidado personal','Aceite de coco de uso cosmético.',12.5,13.99,0,1.2,7.5,10,5,'012345678905','Proveedor C','pagina',27)];
- const X={
- 'N-3':{sku:'CHO-500',origen:'Ecuador',comp:'Cacao, azúcar.',uso:'Disolver en leche caliente.',corta:'Chocolate de mesa en tablillas.',etiq:'chocolate, cacao',cam:'Alimentos > Chocolate',vin:'Cacao ecuatoriano\nTablillas fáciles de disolver\nSin conservantes\nRinde 12 tazas\nPara preparar en casa',kw:'chocolate de mesa, cacao ecuador',ctt:'Alimentos y bebidas > Chocolate',ttt:'Chocolate de mesa ecuatoriano 500 g'},
- 'N-2':{sku:'TE-MAN20',origen:'Ecuador',comp:'',uso:'',corta:'Infusión de manzanilla.',etiq:'',cam:'',vin:'',kw:'',ctt:'',ttt:''},
- 'N-1':{sku:'ACO-16',origen:'Filipinas',comp:'Aceite de coco prensado en frío.',uso:'Uso externo.',corta:'Aceite de coco cosmético.',etiq:'coco, aceite',cam:'Belleza > Cuidado de la piel',vin:'Prensado en frío\nUso para piel y cabello\nFrasco de 16 oz\nSin fragancias\nHidratante natural',kw:'aceite de coco, cuidado piel',ctt:'',ttt:''}};
- s.productos.forEach(q=>Object.assign(q,{sku:'',origen:'',comp:'',uso:'',corta:'',etiq:'',cam:'',vin:'',kw:'',ctt:'',ttt:''},X[q.id]));
- s.np=4; s.nt=7; s.precios={};
+  mk('N-3','P-003','Chocolate de mesa 500 g (ejemplo)','Abarrotes','enviado',2,{desc:'Chocolate en tablillas para preparar en casa.',comp:'Cacao, azúcar.',uso:'Disolver en leche caliente.',rec:'Conservar en un lugar fresco y seco.',med1:'3.7 x 5.7 in',peso1:'1.1 lb',ml1:8.99,ml2:16.99,am1:10.49,tt1:9.49,origen:'Ecuador',corta:'Chocolate de mesa en tablillas.',etiq:'chocolate, cacao',cam:'Alimentos > Chocolate',vin:'Cacao ecuatoriano\nTablillas fáciles de disolver\nSin conservantes\nRinde 12 tazas\nPara preparar en casa',kw:'chocolate de mesa, cacao ecuador',ctt:'Alimentos y bebidas > Chocolate',ttt:'Chocolate de mesa ecuatoriano 500 g'}),
+  mk('N-2','P-002','Té de manzanilla x 20 sobres (ejemplo)','Café y té','enviado',3,{desc:'Infusión de manzanilla en sobres.',med1:'3 x 4 in',peso1:'0.3 lb',ml1:4.99,origen:'Ecuador',corta:'Infusión de manzanilla.'}),
+  mk('N-1','P-001','Aceite de coco 16 oz (ejemplo)','Cuidado personal','pagina',27,{desc:'Aceite de coco de uso cosmético.',comp:'Aceite de coco prensado en frío.',uso:'Uso externo.',contra:'No ingerir.',med1:'3 x 4 in',peso1:'1.2 lb',ml1:12.5,am1:13.99,upc:'012345678905',origen:'Filipinas'})];
+ s.np=4; s.nt=7; s.edit={};
  s.tareas=[
   {id:'T1',para:'web',texto:'Crear la página de «Chocolate de mesa 500 g (ejemplo)»',ref:'N-3',tipo:'pagina',f:t(2),hecha:0},
   {id:'T2',para:'web',texto:'Crear la página de «Té de manzanilla x 20 sobres (ejemplo)»',ref:'N-2',tipo:'pagina',f:t(3),hecha:0},
@@ -211,12 +207,15 @@ hoy(){
  ${carga.length?`<div class="card"><h3>Trabajo pendiente</h3>${carga.map(([t,k,v])=>`<div class="load"><span><b>${k}</b> ${t}</span>${ir(v)}</div>`).join('')}</div>`:''}
  <div class="card"><h3>Hechas recientemente</h3>${hechas.length?hechas.map(t=>`<div class="task done"><span class="chk">✓</span><div><div>${esc(t.texto)}</div><div class="sub">Lo hizo ${esc(t.por)} · ${cuando(t.fh)}</div></div></div>`).join(''):'<p class="sub">Todavía nada.</p>'}</div>`},
 catalogo(){
- const crea=['admin','bodega'].includes(U.rol), q=F.cq.toLowerCase();
- let l=PL; if(q) l=l.filter(p=>(p.n+' '+p.cat).toLowerCase().includes(q));
- return head('Catálogo','Una ficha por producto, con el precio de cada canal',crea?'<button class="p" data-a="nuevoProd">+ Nuevo producto</button>':'')+
- `<div class="card"><h3>Fichas nuevas (${S.productos.length})</h3><div class="tw"><table><tr><th>Código</th><th>Producto</th><th>Creó</th><th>Estado</th><th>Datos completos</th><th class="n">Merca Latino</th></tr>${S.productos.map(p=>`<tr class="click" data-a="verProd" data-v="${p.id}"><td>${p.id}</td><td>${esc(p.nombre)}</td><td>${esc(p.por)} · ${cuando(p.fecha)}</td><td><span class="tag ${ESTP[p.estado][1]}">${ESTP[p.estado][0]}</span></td><td>${chipsCanal(p)}</td><td class="n">${money(p.pml)}</td></tr>`).join('')}</table></div></div>
- <div class="card"><h3>Productos de la tienda (${PL.length})</h3><input id="cq" placeholder="Buscar producto o categoría" value="${esc(F.cq)}" style="width:100%;margin-bottom:8px">
- <div class="tw"><table><tr><th>Producto</th><th>Categoría</th><th class="n">Merca Latino</th><th class="n">Amazon</th><th class="n">TikTok Shop</th><th>Cómo se pide</th></tr>${l.slice(0,30).map(p=>{const pr=precioDe(p);return `<tr class="click" data-a="precios" data-v="${p.id}"><td><img class="thumb" loading="lazy" src="${esc(p.img)}" alt="">${esc(p.n)}</td><td>${esc(p.cat)}</td><td class="n">${pr[0]?money(pr[0]):'—'}</td><td class="n">${pr[1]?money(pr[1]):'—'}</td><td class="n">${pr[2]?money(pr[2]):'—'}</td><td>${p.c==='w'?'WhatsApp':'Carrito'}</td></tr>`}).join('')}</table></div>${l.length>30?`<p class="sub">Se muestran 30 de ${l.length}. Use el buscador.</p>`:''}</div>`},
+ const q=F.cq.toLowerCase();
+ let l=PL.map(p=>fichaDe(p.id)); if(q) l=l.filter(p=>(p.codigo+' '+p.nombre+' '+p.cat).toLowerCase().includes(q));
+ const pr=v=>v>0?money(v):'—';
+ const filas=x=>x.map(p=>`<tr class="click" data-a="verProd" data-v="${p.id}"><td>${esc(p.codigo)}</td><td>${p.img?`<img class="thumb" loading="lazy" src="${esc(p.img)}" alt="">`:''}${esc(p.nombre)}</td><td>${esc(p.cat)}</td><td class="n">${pr(p.ml1)}</td><td class="n">${pr(p.am1)}</td><td class="n">${pr(p.tt1)}</td><td>${chipsCanal(p)}</td><td><button class="s">Editar</button></td></tr>`).join('');
+ const th='<tr><th>Código</th><th>Producto</th><th>Categoría</th><th class="n">Merca Latino</th><th class="n">Amazon</th><th class="n">TikTok Shop</th><th>Datos completos</th><th></th></tr>';
+ return head('Catálogo','Toque cualquier producto para editarlo. Precios de la tabla: por 1 unidad.','<button class="p" data-a="nuevoProd">+ Nuevo producto</button>')+
+ `<div class="card"><h3>Fichas nuevas (${S.productos.length})</h3><div class="tw"><table>${th}${filas(S.productos)}</table></div></div>
+ <div class="card"><h3>Productos de la tienda (${PL.length})</h3><input id="cq" placeholder="Buscar por código, producto o categoría" value="${esc(F.cq)}" style="margin-bottom:8px">
+ <div class="tw"><table>${th}${filas(l.slice(0,30))}</table></div>${l.length>30?`<p class="sub">Se muestran 30 de ${l.length}. Use el buscador.</p>`:''}</div>`},
 registro(){
  const l=S.bitacora.filter(b=>F.rr==='todos'||b.rol===F.rr);
  return head('Registro de actividad','Quién hizo qué y cuándo. Se guarda cada vez que alguien marca una tarea o avanza un pedido.',`<button data-a="csvReg">Descargar (CSV)</button>`)+
@@ -288,7 +287,7 @@ function tablaPedidos(l){
  if(!l.length) return '<p class="sub">No hay pedidos aquí.</p>';
  return `<div class="tw"><table><tr><th>Código</th><th>Fecha</th><th>Canal</th><th>Cliente</th><th>Productos</th>${verPrecio()?'<th class="n">Total</th>':''}<th>Estado</th></tr>${l.map(o=>`<tr class="click" data-a="ver" data-v="${o.id}"><td><b>${o.id}</b></td><td>${fecha(o.fecha)}</td><td>${o.canal}</td><td>${esc(o.cliente)||'<span class="sub">sin datos</span>'}</td><td>${esc(P[o.items[0][0]].n.slice(0,42))}${o.items.length>1?' +'+(o.items.length-1):''}</td>${verPrecio()?`<td class="n">${money(o.total)}</td>`:''}<td>${tag(o.estado)}</td></tr>`).join('')}</table></div>`;
 }
-function modal(h){cerrar();const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="md">${h}</div>`;d.addEventListener('click',e=>{if(e.target===d)cerrar()});document.body.appendChild(d)}
+function modal(h,fijo){cerrar();const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="md${fijo?' ancho':''}">${h}</div>`;d.addEventListener('click',e=>{if(e.target===d&&!fijo)cerrar()});document.body.appendChild(d)}
 function cerrar(){document.querySelector('.ov')?.remove()}
 function detalle(id){
  const o=visibles().find(x=>x.id===id); if(!o) return;
@@ -300,7 +299,7 @@ function detalle(id){
  modal(`<div class="row" style="justify-content:space-between"><h2>${o.id}</h2>${tag(o.estado)}</div>
  <p class="sub">${o.canal} · ${fecha(o.fecha)}${o.afil?' · vino por afiliado '+o.afil:''}</p>
  <p><b>${esc(o.cliente)||'Todavía sin datos'}</b>${o.tel?'<br>'+esc(o.tel)+' · '+esc(o.ciudad):''}${o.guia?'<br>Guía: '+esc(o.guia):''}</p>
- <table>${o.items.map(([i,q])=>`<tr><td><img class="thumb" src="${esc(P[i].img)}" alt="">${q} × ${esc(P[i].n)}</td>${verPrecio()?`<td class="n">${money(P[i].pr*q)}</td>`:''}</tr>`).join('')}${verPrecio()?`<tr><th>Total</th><th class="n">${money(o.total)}</th></tr>`:''}</table>
+ <table>${o.items.map(([i,q,u])=>`<tr><td><img class="thumb" src="${esc(P[i].img)}" alt="">${q} × ${esc(P[i].n)}</td>${verPrecio()?`<td class="n">${money((u??P[i].pr)*q)}</td>`:''}</tr>`).join('')}${verPrecio()?`<tr><th>Total</th><th class="n">${money(o.total)}</th></tr>`:''}</table>
  <details><summary>Historial</summary>${o.hist.map(([f,u,t])=>`<div>${fecha(f)} · ${esc(u)}: ${esc(t)}</div>`).join('')}</details>
  ${extra?'<div style="margin-top:12px">'+extra+'</div>':''}
  <div class="row" style="margin-top:14px">${puede?`<button class="p" data-a="avanzar" data-v="${o.id}">${n[1]}</button>`:n?`<span class="sub">Siguiente paso a cargo de: ${n[2].filter(r=>r!=='admin').map(r=>ROLES[r]).join(', ')}</span>`:''}
@@ -308,9 +307,9 @@ function detalle(id){
  ${['clic','nuevo','cotizado','confirmado'].includes(o.estado)&&['admin','ventas'].includes(U.rol)?`<button data-a="perder" data-v="${o.id}">No compró</button>`:''}<button data-a="cerrar">Cerrar</button></div>`);
 }
 function botonTienda(){
- const l=PL.filter(p=>p.c==='w'&&p.pr>0).sort((a,b)=>a.n.localeCompare(b.n));
+ const l=PL.filter(p=>p.c==='w'&&precioDe(p)>0).sort((a,b)=>a.n.localeCompare(b.n));
  modal(`<h2>Así funciona el botón de la tienda</h2><p class="sub">Simulación: un cliente toca «Pedir por WhatsApp» en un producto.</p>
- <div class="f"><label>Producto</label><select id="bp">${l.map(p=>`<option value="${p.id}">${esc(p.n)} — ${money(p.pr)}</option>`).join('')}</select></div>
+ <div class="f"><label>Producto</label><select id="bp">${l.map(p=>`<option value="${p.id}">${esc(p.n)} — ${money(precioDe(p))}</option>`).join('')}</select></div>
  <div class="f"><label>Forma de trabajo</label><select id="bm"><option value="a">A. Número actual (registro a mano)</option><option value="b">B. API de WhatsApp (automático)</option></select></div>
  <div class="row"><button class="wa" data-a="pedir">Pedir por WhatsApp</button><button data-a="cerrar">Cerrar</button></div>`);
 }
@@ -318,13 +317,18 @@ const reg=(t,av=[],ref='')=>S.bitacora.unshift({f:new Date().toISOString(),u:U.n
 const quien=x=>x.u===ROLES[x.rol]?x.u:x.u+' · '+ROLES[x.rol];
 const cuando=f=>{const h=horas(f);return h<1?'hace unos minutos':h<24?'hace '+Math.round(h)+' h':fecha(f)+', '+new Date(f).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})};
 const fechaHora=f=>fecha(f)+' '+new Date(f).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
-const precioDe=p=>S.precios[p.id]||[p.pr,0,0];
+const EDITA=['admin','bodega','web'];
+const ORIG=Object.fromEntries(CATALOGO.map(p=>[p[0],[p[1],p[3]]]));
+const precioDe=p=>S.edit[p.id]?S.edit[p.id].ml1:p.pr;
+const fichaDe=id=>{const n=S.productos.find(x=>x.id===id); if(n) return n; const p=P[id];
+ return {id:p.id,codigo:String(p.id),nombre:p.n,cat:p.cat,ml1:p.pr,carpeta:'',...S.edit[id],img:p.img}};
+const aplicar=()=>PL.forEach(p=>{const e=S.edit[p.id];[p.n,p.cat]=e?[e.nombre,e.cat]:ORIG[p.id]});
 const nVin=pr=>(pr.vin||'').split('\n').filter(x=>x.trim()).length;
-const COMUN=pr=>[['nombre',pr.nombre],['marca',pr.marca],['descripción',pr.desc],['país de origen',pr.origen],['ingredientes o composición',pr.comp],['peso',pr.peso>0],['medidas',pr.l>0&&pr.a>0],['fotos',pr.foto]];
+const COMUN=pr=>[['nombre',pr.nombre],['marca',pr.marca],['descripción',pr.desc],['país de origen',pr.origen],['componentes',pr.comp],['peso x1',pr.peso1],['dimensión x1',pr.med1],['carpeta de fotos',pr.carpeta]];
 const falta=pr=>{const c=COMUN(pr);return {
- tienda:[...c,['categoría de la tienda',pr.cat],['descripción corta',pr.corta],['precio Merca Latino',pr.pml>0]].filter(x=>!x[1]).map(x=>x[0]),
- amazon:[...c,['código UPC',pr.upc],['categoría de Amazon',pr.cam],['5 viñetas (tiene '+nVin(pr)+')',nVin(pr)>=5],['palabras clave',pr.kw],['precio Amazon',pr.pam>0]].filter(x=>!x[1]).map(x=>x[0]),
- tiktok:[...c,['categoría de TikTok Shop',pr.ctt],['título para TikTok',pr.ttt],['precio TikTok Shop',pr.ptt>0]].filter(x=>!x[1]).map(x=>x[0])}};
+ tienda:[...c,['categoría',pr.cat],['indicaciones',pr.ind],['contraindicaciones',pr.contra],['modo de uso',pr.uso],['recomendaciones',pr.rec],['precio Merca Latino',pr.ml1>0]].filter(x=>!x[1]).map(x=>x[0]),
+ amazon:[...c,['código UPC',pr.upc],['categoría de Amazon',pr.cam],['5 viñetas (tiene '+nVin(pr)+')',nVin(pr)>=5],['palabras clave',pr.kw],['precio Amazon',pr.am1>0]].filter(x=>!x[1]).map(x=>x[0]),
+ tiktok:[...c,['categoría de TikTok Shop',pr.ctt],['título para TikTok',pr.ttt],['precio TikTok Shop',pr.tt1>0]].filter(x=>!x[1]).map(x=>x[0])}};
 const chipsCanal=pr=>{const f=falta(pr);return [['Tienda','tienda'],['Amazon','amazon'],['TikTok','tiktok']].map(([n,k])=>f[k].length?`<span class="tag w" title="Falta: ${esc(f[k].join(', '))}">${n}: faltan ${f[k].length}</span>`:`<span class="tag g">✓ ${n}</span>`).join(' ')};
 const ESTP={enviado:['Esperando la página','b'],pagina:['Página lista, falta aprobar','w'],publicado:['Publicado','g']};
 const misTareas=()=>S.tareas.filter(t=>!t.hecha&&(U.rol==='admin'?t.para==='admin':t.para===U.rol));
@@ -341,67 +345,63 @@ function cargaDelDia(){
 }
 const tareaHtml=t=>`<div class="task"><button class="chk" data-a="hecha" data-v="${t.id}" aria-label="Marcar como hecha">✓</button><div><div>${esc(t.texto)}</div><div class="sub">Para: ${ROLES[t.para]}${t.de?' · pedida por '+esc(t.de):''} · ${cuando(t.f)}</div></div></div>`;
 const log=(o,t)=>o.hist.push([new Date().toISOString(),U.n,t]);
-function formProd(){
- const cats=[...new Set(PL.map(p=>p.cat))].sort();
- const f=(id,l,t='text',x='')=>`<div class="f" style="flex:1"><label>${l}</label><input id="${id}" type="${t}" ${t==='number'?'step="0.01" min="0"':''} ${x}></div>`;
- const ta=(id,l,r=2,ph='')=>`<div class="f"><label>${l}</label><textarea id="${id}" rows="${r}" placeholder="${ph}"></textarea></div>`;
- modal(`<h2>Nuevo producto</h2><p class="sub">Se llena una sola vez. Con estos datos se arma el producto para la tienda, Amazon y TikTok Shop. Lo que dejen vacío queda marcado como «falta» para ese canal.</p>
- <h3 class="sec">1. Datos del producto (sirven para los tres canales)</h3>
- <div class="row">${f('p_n','Nombre del producto *')}${f('p_m','Marca *')}</div>
- <div class="row">${f('p_sku','Código interno (SKU)')}${f('p_or','País de origen *')}${f('p_upc','Código UPC / EAN')}</div>
- ${ta('p_d','Descripción completa *',3)}
- ${ta('p_comp','Ingredientes o composición *',2)}
- ${ta('p_uso','Modo de uso y advertencias',2)}
- <div class="row">${f('p_peso','Peso del paquete (lb) *','number')}${f('p_l','Largo (in) *','number')}${f('p_a','Ancho (in) *','number')}${f('p_h','Alto (in)','number')}</div>
- <div class="row">${f('p_prov','Proveedor')}${f('p_f','Enlace o carpeta de las fotos *')}</div>
- <label style="display:flex;gap:8px;align-items:center;margin:4px 0 12px"><input id="p_r" type="checkbox" style="width:auto"> Producto de riesgo (sin carrito, sin Facebook, solo botón de WhatsApp)</label>
- <h3 class="sec">2. Tienda Merca Latino (WordPress)</h3>
- <div class="row"><div class="f" style="flex:1"><label>Categoría de la tienda *</label><input id="p_c" list="cats"><datalist id="cats">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div>${f('p_pml','Precio *','number')}</div>
- <div class="row">${f('p_corta','Descripción corta *')}${f('p_etiq','Etiquetas (separadas por coma)')}</div>
- <h3 class="sec">3. Amazon</h3>
- <div class="row">${f('p_cam','Categoría / tipo de producto en Amazon')}${f('p_pam','Precio','number')}</div>
- ${ta('p_vin','5 viñetas del producto (una por línea)',4,'Una característica por línea')}
- ${f('p_kw','Palabras clave de búsqueda').replace('flex:1','width:100%')}
- <h3 class="sec">4. TikTok Shop</h3>
- <div class="row">${f('p_ctt','Categoría en TikTok Shop')}${f('p_ptt','Precio','number')}</div>
- ${f('p_ttt','Título para TikTok (corto y claro)').replace('flex:1','width:100%')}
- <div class="row" style="margin-top:12px"><button class="p" data-a="guardarProd">Guardar ficha</button><button data-a="cerrar">Cancelar</button></div>`);
-}
-function fichaProd(id){
- const p=S.productos.find(x=>x.id===id); if(!p) return; const f=falta(p);
- const ts=S.tareas.filter(t=>t.ref===id).sort((a,b)=>a.f.localeCompare(b.f));
- const v=x=>x?esc(x):'<span class="sub">falta</span>', d=(k,x)=>`<tr><th>${k}</th><td>${v(x)}</td></tr>`;
- const est=(k)=>f[k].length?`<span class="tag w">faltan ${f[k].length}</span>`:'<span class="tag g">✓ completo</span>';
- modal(`<div class="row" style="justify-content:space-between"><h2>${esc(p.nombre)}</h2><span class="tag ${ESTP[p.estado][1]}">${ESTP[p.estado][0]}</span></div>
- <p class="sub">${p.id} · creada por ${esc(p.por)} ${cuando(p.fecha)}${p.riesgo?' · <b>producto de riesgo</b>: solo botón de WhatsApp':''}</p>
- <h3 class="sec">Datos del producto</h3>
- <table class="kv">${d('Marca',p.marca)}${d('Código interno',p.sku)}${d('Código UPC',p.upc)}${d('País de origen',p.origen)}${d('Descripción',p.desc)}${d('Ingredientes',p.comp)}${d('Modo de uso',p.uso)}${d('Peso y medidas',p.peso?p.peso+' lb · '+p.l+' × '+p.a+(p.h?' × '+p.h:'')+' in':'')}${d('Proveedor',p.prov)}</table>
- <h3 class="sec">Tienda Merca Latino ${est('tienda')}</h3>
- <table class="kv">${d('Categoría',p.cat)}${d('Precio',p.pml?money(p.pml):'')}${d('Descripción corta',p.corta)}${d('Etiquetas',p.etiq)}</table>
- <h3 class="sec">Amazon ${est('amazon')}</h3>
- <table class="kv">${d('Categoría',p.cam)}${d('Precio',p.pam?money(p.pam):'')}${d('Viñetas',nVin(p)?nVin(p)+' de 5':'')}${d('Palabras clave',p.kw)}</table>
- <h3 class="sec">TikTok Shop ${est('tiktok')}</h3>
- <table class="kv">${d('Categoría',p.ctt)}${d('Precio',p.ptt?money(p.ptt):'')}${d('Título',p.ttt)}</table>
- ${['tienda','amazon','tiktok'].some(k=>f[k].length)?`<h3 class="sec">Qué falta</h3><p>${['tienda','amazon','tiktok'].filter(k=>f[k].length).map(k=>`<b>${{tienda:'Tienda',amazon:'Amazon',tiktok:'TikTok Shop'}[k]}:</b> ${esc(f[k].join(', '))}`).join('<br>')}</p>`:''}
- <h3 class="sec">Avance</h3>${ts.map(t=>`<div class="task ${t.hecha?'done':''}"><span class="chk">${t.hecha?'✓':''}</span><div>${esc(t.texto)}<div class="sub">${t.hecha?'Lo hizo '+esc(t.por)+' · '+cuando(t.fh):'Pendiente de '+ROLES[t.para]}</div></div></div>`).join('')||'<p class="sub">Sin tareas.</p>'}
- <div class="row" style="margin-top:12px"><button data-a="cerrar">Cerrar</button></div>`);
-}
-function editarPrecios(id){
- const p=P[id],pr=precioDe(p),ok=U.rol==='admin';
- modal(`<h2>${esc(p.n)}</h2><p class="sub">${esc(p.cat)} · ${p.c==='w'?'se pide por WhatsApp':'con carrito'}</p>
- <div class="row"><div class="f" style="flex:1"><label>Merca Latino</label><input id="e0" type="number" step="0.01" value="${pr[0]||''}" ${ok?'':'disabled'}></div><div class="f" style="flex:1"><label>Amazon</label><input id="e1" type="number" step="0.01" value="${pr[1]||''}" ${ok?'':'disabled'}></div><div class="f" style="flex:1"><label>TikTok Shop</label><input id="e2" type="number" step="0.01" value="${pr[2]||''}" ${ok?'':'disabled'}></div></div>
- ${ok?'':'<p class="sub">Solo Jefatura cambia precios.</p>'}<div class="row">${ok?`<button class="p" data-a="guardarPrecios" data-v="${id}">Guardar precios</button>`:''}<button data-a="cerrar">Cerrar</button></div>`);
+const E_WEB=['','Pendiente reseña','Pendiente edición de fotos','Pendiente edición de infografías','Falta dimensión, peso y precio','Producto listo, pendiente subir a la página','Terminado (montado en la página)'];
+const E_AMZ=['','Pendiente','Faltan datos','Listo para subir','Publicado en Amazon','No se puede vender en Amazon'];
+const CAMPOS=['codigo','nombre','marca','cat','upc','sku','origen','prov','eweb','eamz','fed','nfotos','video','carpeta','med1','med2','med6','peso1','peso2','peso6','desc','ind','contra','uso','comp','rec','corta','etiq','cam','vin','kw','ctt','ttt'];
+const PRECIOS=['ml1','ml2','ml6','am1','am2','am6','tt1','tt2','tt6'];
+let EDIT=null;
+function formProd(id){
+ const nuevo=!id; const p=nuevo?{codigo:'P-'+String(S.np).padStart(3,'0'),nombre:'',cat:''}:fichaDe(S.productos.some(x=>x.id===id)?id:+id);
+ EDIT=nuevo?null:p.id;
+ const cats=[...new Set([...PL.map(x=>x.cat),'Medicina','Beauty'])].sort(), val=k=>esc(p[k]??'');
+ const f=(k,l,x='')=>`<div class="f" style="flex:1"><label for="p_${k}">${l}</label><input id="p_${k}" value="${val(k)}" ${x}></div>`;
+ const sel=(k,l,o)=>`<div class="f" style="flex:1"><label for="p_${k}">${l}</label><select id="p_${k}">${o.map(v=>`<option value="${esc(v)}" ${v===(p[k]??'')?'selected':''}>${v||'— sin marcar —'}</option>`).join('')}</select></div>`;
+ const ta=(k,l,r=3,ph='')=>`<div class="f"><label for="p_${k}">${l}</label><textarea id="p_${k}" rows="${r}" placeholder="${ph}">${val(k)}</textarea></div>`;
+ const num=k=>`<td><input id="p_${k}" type="number" step="0.01" min="0" aria-label="${k}" value="${p[k]>0?p[k]:''}"></td>`;
+ const txt=(k,ph)=>`<td><input id="p_${k}" aria-label="${k}" placeholder="${ph}" value="${val(k)}"></td>`;
+ const ts=nuevo?[]:S.tareas.filter(t=>t.ref===p.id).sort((a,b)=>a.f.localeCompare(b.f));
+ const fa=nuevo?null:falta(p);
+ modal(`<h2>${nuevo?'Nuevo producto':esc(p.nombre)}</h2><p class="sub">Todo se puede editar. Solo el nombre es obligatorio: se puede guardar a medias y completar después.</p>
+ ${nuevo?'':`<div class="row" style="margin-top:8px">${chipsCanal(p)}</div><details><summary>Ver qué falta</summary>${[['tienda','Tienda'],['amazon','Amazon'],['tiktok','TikTok Shop']].map(([k,n])=>`<div><b>${n}:</b> ${fa[k].length?esc(fa[k].join(', ')):'completo'}</div>`).join('')}</details>`}
+ <h3 class="sec">1. Producto</h3>
+ <div class="row">${f('codigo','Código del producto')}${f('nombre','Nombre del producto *')}</div>
+ <div class="row">${f('marca','Marca')}<div class="f" style="flex:1"><label for="p_cat">Categoría</label><input id="p_cat" list="cats" value="${val('cat')}"><datalist id="cats">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div></div>
+ <div class="row">${f('upc','Código UPC / EAN')}${f('sku','SKU')}${f('origen','País de origen')}${f('prov','Proveedor')}</div>
+ <h3 class="sec">2. Estado, fotos y video</h3>
+ <div class="row">${sel('eweb','Estado página web',E_WEB)}${sel('eamz','Estado Amazon',E_AMZ)}</div>
+ <div class="row">${sel('fed','Fotos editadas',['','Sí','No'])}${f('nfotos','Cantidad de fotos editadas','type="number" min="0"')}${sel('video','Video editado',['','Sí','No'])}</div>
+ ${f('carpeta','Nombre de la carpeta en el Drive')}
+ <h3 class="sec">3. Paquete y precios</h3>
+ <div class="tw"><table class="pt"><tr><th></th><th>x1</th><th>x2</th><th>x6</th></tr>
+ <tr><th>Dimensión paquete</th>${txt('med1','7.5 x 10 in')}${txt('med2','')}${txt('med6','')}</tr>
+ <tr><th>Peso paquete</th>${txt('peso1','6 oz')}${txt('peso2','')}${txt('peso6','')}</tr>
+ <tr><th>Precio Merca Latino ($)</th>${num('ml1')}${num('ml2')}${num('ml6')}</tr>
+ <tr><th>Precio Amazon ($)</th>${num('am1')}${num('am2')}${num('am6')}</tr>
+ <tr><th>Precio TikTok Shop ($)</th>${num('tt1')}${num('tt2')}${num('tt6')}</tr></table></div>
+ <h3 class="sec">4. Reseña del producto</h3>
+ ${ta('desc','Descripción')}${ta('ind','Indicaciones')}${ta('contra','Contraindicaciones')}${ta('uso','Modo de uso')}${ta('comp','Componentes')}${ta('rec','Recomendaciones')}
+ <label style="display:flex;gap:8px;align-items:center;margin:4px 0 12px"><input id="p_riesgo" type="checkbox" style="width:auto" ${p.riesgo?'checked':''}> Producto de riesgo (sin carrito, sin Facebook, solo botón de WhatsApp)</label>
+ <h3 class="sec">5. Datos extra de la tienda</h3>
+ <div class="row">${f('corta','Descripción corta')}${f('etiq','Etiquetas (separadas por coma)')}</div>
+ <h3 class="sec">6. Amazon</h3>
+ ${f('cam','Categoría / tipo de producto en Amazon')}${ta('vin','5 viñetas del producto (una por línea)',5,'Una característica por línea')}${f('kw','Palabras clave de búsqueda')}
+ <h3 class="sec">7. TikTok Shop</h3>
+ <div class="row">${f('ctt','Categoría en TikTok Shop')}${f('ttt','Título para TikTok (corto y claro)')}</div>
+ ${ts.length?`<h3 class="sec">Avance</h3>${ts.map(t=>`<div class="task ${t.hecha?'done':''}"><span class="chk">${t.hecha?'✓':''}</span><div>${esc(t.texto)}<div class="sub">${t.hecha?'Lo hizo '+esc(t.por)+' · '+cuando(t.fh):'Pendiente de '+ROLES[t.para]}</div></div></div>`).join('')}`:''}
+ <div class="row pie"><button class="p" data-a="guardarProd">${nuevo?'Crear producto':'Guardar cambios'}</button><button data-a="cerrar">Cancelar</button></div>`,true);
 }
 const A={
- nuevoProd:formProd, verProd:fichaProd, precios:editarPrecios, rr:v=>{F.rr=v;render()},
- guardarProd:()=>{const g=i=>$('#'+i).value.trim(),n=i=>parseFloat($('#'+i).value)||0,now=new Date().toISOString();
-  const p={id:'N-'+S.np,nombre:g('p_n'),marca:g('p_m'),sku:g('p_sku'),origen:g('p_or'),upc:g('p_upc'),desc:g('p_d'),comp:g('p_comp'),uso:g('p_uso'),peso:n('p_peso'),l:n('p_l'),a:n('p_a'),h:n('p_h'),prov:g('p_prov'),foto:g('p_f'),riesgo:$('#p_r').checked,
-   cat:g('p_c'),pml:n('p_pml'),corta:g('p_corta'),etiq:g('p_etiq'),cam:g('p_cam'),pam:n('p_pam'),vin:$('#p_vin').value.trim(),kw:g('p_kw'),ctt:g('p_ctt'),ptt:n('p_ptt'),ttt:g('p_ttt'),estado:'enviado',por:U.n,fecha:now};
-  const fl=[['nombre',p.nombre],['marca',p.marca],['descripción',p.desc],['país de origen',p.origen],['ingredientes',p.comp],['peso',p.peso>0],['largo y ancho',p.l>0&&p.a>0],['fotos',p.foto],['categoría de la tienda',p.cat],['precio Merca Latino',p.pml>0],['descripción corta',p.corta]].filter(x=>!x[1]).map(x=>x[0]);
-  if(fl.length) return toast('Falta: '+fl.join(', '));
-  S.np++;S.productos.unshift(p);
-  S.tareas.unshift({id:'T'+S.nt++,para:'web',texto:'Crear la página de «'+p.nombre+'»'+(p.riesgo?' (producto de riesgo: sin carrito ni Facebook, botón de WhatsApp)':''),ref:p.id,tipo:'pagina',f:now,hecha:0});
-  reg('Creó la ficha de «'+p.nombre+'»',['admin','web'],p.id);save();cerrar();render();toast('Ficha guardada. Se avisó a Desarrollo web y a Jefatura.')},
+ nuevoProd:()=>formProd(), verProd:formProd, rr:v=>{F.rr=v;render()},
+ guardarProd:()=>{if(!EDITA.includes(U.rol)) return; const now=new Date().toISOString(),d={};
+  CAMPOS.forEach(k=>d[k]=$('#p_'+k).value.trim()); PRECIOS.forEach(k=>d[k]=Math.max(0,parseFloat($('#p_'+k).value)||0)); d.riesgo=$('#p_riesgo').checked;
+  if(!d.nombre) return toast('Escriba el nombre del producto');
+  const todos=[...S.productos.map(x=>[x.id,x.codigo]),...PL.map(x=>[x.id,fichaDe(x.id).codigo])];
+  if(d.codigo&&todos.some(([i,c])=>i!==EDIT&&c===d.codigo)) return toast('Ya hay un producto con el código '+d.codigo);
+  if(EDIT===null){const p={id:'N-'+S.np,...d,estado:'enviado',por:U.n,fecha:now};S.np++;S.productos.unshift(p);
+   S.tareas.unshift({id:'T'+S.nt++,para:'web',texto:'Crear la página de «'+p.nombre+'»'+(p.riesgo?' (producto de riesgo: sin carrito ni Facebook, botón de WhatsApp)':''),ref:p.id,tipo:'pagina',f:now,hecha:0});
+   reg('Creó la ficha de «'+p.nombre+'»',['admin','web'],p.id);save();cerrar();render();return toast('Producto creado. Se avisó a Desarrollo web y a Jefatura.')}
+  const n=S.productos.find(x=>x.id===EDIT); if(n) Object.assign(n,d); else S.edit[EDIT]=d;
+  aplicar();reg('Editó la ficha de «'+d.nombre+'»',[],EDIT);save();cerrar();render();toast('Cambios guardados')},
  hecha:id=>{const t=S.tareas.find(x=>x.id===id); if(!t||t.hecha||!(U.rol==='admin'||t.para===U.rol)) return;
   const now=new Date().toISOString(),p=S.productos.find(x=>x.id===t.ref);
   t.hecha=1;t.por=U.n;t.rol=U.rol;t.fh=now;
@@ -412,18 +412,16 @@ const A={
  nuevaTarea:()=>modal(`<h2>Nueva tarea</h2><div class="f"><label>¿Qué hay que hacer?</label><input id="nt_t"></div><div class="f"><label>Para el área de</label><select id="nt_r">${Object.entries(ROLES).filter(([k])=>k!=='afil').map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div><div class="row"><button class="p" data-a="guardarTarea">Crear tarea</button><button data-a="cerrar">Cancelar</button></div>`),
  guardarTarea:()=>{const tx=$('#nt_t').value.trim(),r=$('#nt_r').value; if(!tx) return toast('Escriba la tarea');
   S.tareas.unshift({id:'T'+S.nt++,para:r,texto:tx,tipo:'libre',f:new Date().toISOString(),hecha:0,de:U.n});reg('Creó la tarea «'+tx+'» para '+ROLES[r],[r]);save();cerrar();render()},
- guardarPrecios:id=>{const v=[0,1,2].map(i=>parseFloat($('#e'+i).value)||0); if(!(v[0]>0)) return toast('El precio de Merca Latino es obligatorio');
-  S.precios[id]=v;reg('Cambió los precios de «'+P[id].n+'»');save();cerrar();render();toast('Precios guardados')},
  csvReg:()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const rows=[['Fecha','Quién','Área','Qué hizo'],...S.bitacora.map(b=>[b.f.slice(0,16).replace('T',' '),b.u,ROLES[b.rol],b.t])];
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}));a.download='registro-muestra.csv';a.click()},
  login:v=>{U=S.users.find(u=>u.id===v);view=NAV[U.rol][0];F={estado:'todos',q:'',inv:'todos',iq:'',cq:'',rr:'todos'};render()},
  salir:()=>{U=null;location.hash='';render()},
- reset:()=>{S=seed();save();U=null;render();toast('Muestra reiniciada')},
+ reset:()=>{S=seed();aplicar();save();U=null;render();toast('Muestra reiniciada')},
  est:v=>{F.estado=v;render()}, inv:v=>{F.inv=v;render()},
  ver:v=>detalle(v), cerrar, boton:botonTienda,
  chat:()=>toast('En la aplicación real aquí se abre el chat del cliente.'),
  pedir:()=>{const p=P[$('#bp').value],api=$('#bm').value==='b',now=new Date().toISOString(),id='ML-'+S.num++;
-  S.orders.push({id,fecha:now,canal:'WhatsApp',cliente:api?'Cliente de prueba':'',tel:api?'(555) 010-0999':'',ciudad:api?'Houston, TX':'',items:[[p.id,1]],total:p.pr,estado:api?'nuevo':'clic',pago:'',guia:'',vendedor:'',afil:'',hist:[[now,'Sistema','Tocó «Pedir por WhatsApp» en la tienda'+(api?'; el mensaje entró solo':'')]]});save();render();
+  S.orders.push({id,fecha:now,canal:'WhatsApp',cliente:api?'Cliente de prueba':'',tel:api?'(555) 010-0999':'',ciudad:api?'Houston, TX':'',items:[[p.id,1,precioDe(p)]],total:precioDe(p),estado:api?'nuevo':'clic',pago:'',guia:'',vendedor:'',afil:'',hist:[[now,'Sistema','Tocó «Pedir por WhatsApp» en la tienda'+(api?'; el mensaje entró solo':'')]]});save();render();
   modal(`<h2>Se creó el pedido ${id}</h2><p class="sub">El cliente ve su WhatsApp con este mensaje listo:</p><div class="bubble">Hola, quiero pedir este producto: ${esc(p.n)}.<br>Mi código es <b>${id}</b>.</div>
   <p>${api?'Con la API, al enviarlo ya aparece en el panel como <b>Nuevo</b>, con nombre y teléfono.':'Cuando el cliente lo envíe, quien atiende abre este código en el panel y registra nombre y teléfono. Si nunca escribe, queda como «Tocó el botón».'}</p>
   <div class="row"><button class="p" data-a="ver" data-v="${id}">Abrir el pedido</button><button data-a="cerrar">Cerrar</button></div>`)},
@@ -454,11 +452,11 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(
  const b=e.target.closest('[data-a]');if(b){e.preventDefault();A[b.dataset.a](b.dataset.v)}});
 document.addEventListener('input',e=>{if(e.target.id==='q'||e.target.id==='iq'||e.target.id==='cq'){F[e.target.id]=e.target.value;const id=e.target.id;render();const i=$('#'+id);i.focus();i.setSelectionRange(i.value.length,i.value.length)}});
 document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]'),b=$('#tip');if(!t){b.style.display='none';return}b.textContent=t.dataset.tip;b.style.display='block';b.style.left=Math.min(e.clientX+12,innerWidth-b.offsetWidth-8)+'px';b.style.top=(e.clientY-30)+'px'});
-load();
+load();aplicar();
 /* enlaces directos para capturas: #u1/inicio, #u2/pedidos/boton, #u2/pedidos/ver */
 const h=location.hash.slice(1).split('/');
 if(h[0]&&S.users.some(u=>u.id===h[0])){A.login(h[0]);if(NAV[U.rol].includes(h[1])){view=h[1];render()}
- if(h[2]==='boton') botonTienda(); if(h[2]==='nuevo') formProd(); if(h[2]==='ficha') fichaProd('N-1'); if(h[2]==='precios') editarPrecios(PL[3].id); if(h[2]==='ver'){const o=visibles().filter(x=>x.estado==='cotizado').pop(); if(o) detalle(o.id)}}
+ if(h[2]==='boton') botonTienda(); if(h[2]==='nuevo') formProd(); if(h[2]==='ficha') formProd('N-1'); if(h[2]==='ver'){const o=visibles().filter(x=>x.estado==='cotizado').pop(); if(o) detalle(o.id)}}
 else render();
 </script>
 </body>
