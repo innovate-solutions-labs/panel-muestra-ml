@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Guía de uso · Panel Merca Latino (muestra)</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3{font-family:"Josefin Sans",Montserrat,Arial,sans-serif}
+@page{size:A4;margin:16mm 15mm}
+body{font:11.5pt/1.5 Montserrat,Arial,Helvetica,sans-serif;color:#141a24;margin:0}
+h1{font-size:24pt;margin:0 0 4px;color:#242424}h2{font-size:15pt;margin:22px 0 6px;color:#242424;border-bottom:2px solid #F76904;padding-bottom:3px;break-after:avoid}
+h3{font-size:12pt;margin:14px 0 4px;break-after:avoid}
+p,li{margin:4px 0}ul,ol{margin:4px 0 4px 20px;padding:0}
+.sub{color:#5d6778}.box{break-inside:avoid;background:#FFEBDA;border:1px solid #f6c9a3;border-radius:8px;padding:8px 12px;margin:10px 0}
+.warn{background:#fff6dc;border-color:#f1d68c}
+img{width:86%;display:block;margin-left:auto;margin-right:auto;border:1px solid #d9dde5;border-radius:6px;margin:8px 0;break-inside:avoid}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:10.5pt;break-inside:avoid}th,td{border:1px solid #d9dde5;padding:5px 8px;text-align:left;vertical-align:top}th{background:#f0f3f8}
+.cover{padding-top:60px;break-after:page}.cover p{font-size:13pt}
+
+@media screen{body{max-width:860px;margin:0 auto;padding:20px 18px 60px;font-size:16px}h1{font-size:34px}h2{font-size:23px;scroll-margin-top:12px}.cover{padding-top:20px;break-after:auto}img{width:100%}a{color:#c2410c}
+.dl{display:inline-block;background:#F76904;color:#fff!important;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700;margin:6px 8px 6px 0}.dl.o{background:#fff;color:#c2410c!important;border:2px solid #F76904}
+.top{position:sticky;top:0;background:#fff;padding:8px 0;border-bottom:1px solid #eee;z-index:5}}@media print{.top{display:none}}
+</style></head><body>
+<div class="top"><a class="dl o" href="../">← Volver al panel de ejemplo</a><a class="dl" href="Guia-de-uso-Panel-Merca-Latino.pdf" download>Descargar PDF</a></div>
+<div class="cover">
+<img src="logo-original.png" alt="Merca Latino USA" style="width:230px;border:0;margin:0 0 18px;display:block">
+<h1>Panel de gestión</h1>
+<p>Guía de uso para cada área</p>
+<div class="box warn"><b>Versión de muestra.</b> Los productos son los de la tienda; los clientes, pedidos, inventario y ventas que se ven en las capturas son inventados. En la versión final, todo se conecta con la tienda y con WhatsApp.</div>
+<h3>Contenido</h3>
+<ol><li><a href="#s1">Para qué sirve y cómo entrar</a></li><li><a href="#s2">Hoy: las tareas del día y el visto bueno</a></li><li><a href="#s3">Catálogo: crear un producto una sola vez</a></li><li><a href="#s4">Ventas: pedidos de WhatsApp</a></li><li><a href="#s5">Seguimiento, clientes y email marketing</a></li><li><a href="#s6">Bodega: empacar, enviar e inventario</a></li><li><a href="#s7">Contabilidad: cobros</a></li><li><a href="#s8">Jefatura: reportes, registro y usuarios</a></li><li><a href="#s9">Afiliados</a></li><li><a href="#s10">Los estados de un pedido</a></li><li><a href="#s11">Preguntas frecuentes</a></li></ol>
+</div>
+
+<h2 id="s1">1. Para qué sirve y cómo entrar</h2>
+<div class="box"><b>Las áreas son un ejemplo.</b> Jefatura, Ventas, Bodega, Contabilidad, Desarrollo web y Afiliados son las que se usan en la muestra, pero se pueden <b>agregar, quitar o cambiar de nombre</b> y elegir qué puede ver y hacer cada una.</div>
+<p>El panel reúne en un solo lugar los pedidos, los clientes, el inventario, los cobros y los reportes. <b>Cada persona entra con su cuenta y solo ve lo de su área.</b> Los productos y los pedidos de la tienda llegan solos; los pedidos que se piden por WhatsApp pasan por el panel para que ninguno se pierda.</p>
+<img src="capturas/login.png" alt="Pantalla de entrada">
+<p class="sub">En la muestra se elige un usuario. En la versión final se entra con correo y contraseña.</p>
+
+<h2 id="s2">2. Hoy: las tareas del día y el visto bueno</h2>
+<p>Al entrar, cada persona ve primero <b>Hoy</b>: las tareas que le tocan y las novedades. Cuando alguien termina su trabajo toca el cuadro <b>✓</b>. Así los demás saben que ya está hecho, y queda guardado <b>quién lo hizo y cuándo</b>.</p>
+<img src="capturas/hoy-web.png" alt="Pantalla Hoy de Desarrollo web">
+<p class="sub">Ejemplo con el área de Desarrollo web: dos productos nuevos esperan su página.</p>
+<ol><li>Alguien de Bodega guarda la ficha de un producto nuevo.</li>
+<li>A Desarrollo web le aparece la tarea «Crear la página de…» y a Jefatura una novedad.</li>
+<li>Al terminar la página, Desarrollo web marca ✓. Jefatura recibe la tarea «Revisar y aprobar».</li>
+<li>Jefatura marca ✓ y el producto queda <b>Publicado</b>; Bodega y Ventas reciben el aviso.</li></ol>
+<img src="capturas/hoy-admin.png" alt="Pantalla Hoy de Jefatura">
+<div class="box">Jefatura también puede crear tareas para cualquier área con <b>«+ Nueva tarea»</b>, por ejemplo «Contar la estantería B».</div>
+
+<h2 id="s3">3. Catálogo: crear un producto una sola vez</h2>
+<div style="display:flex;gap:16px;align-items:flex-start;break-inside:avoid"><img src="capturas/ficha-nueva.png" alt="Formulario de producto nuevo" style="width:47%;margin:0;flex:none"><div><p>Se toca <b>«+ Nuevo producto»</b>, o cualquier producto de la lista para editarlo. <b>Todo se puede editar</b> y solo el nombre es obligatorio, así que el encargado puede guardar y completar después. Pueden editar Jefatura, Bodega y Desarrollo web.</p>
+<ol><li><b>Producto:</b> código, nombre, marca, categoría, UPC, SKU, origen y proveedor.</li>
+<li><b>Estado, fotos y video</b>, como en el consolidado.</li>
+<li><b>Paquete y precios:</b> dimensión, peso y precio por x1, x2 y x6, para Merca Latino, Amazon y TikTok Shop.</li>
+<li><b>Reseña:</b> descripción, indicaciones, contraindicaciones, modo de uso, componentes y recomendaciones.</li>
+<li><b>Datos de cada canal:</b> descripción corta, etiquetas, viñetas, palabras clave, categorías y título.</li></ol>
+</div></div>
+<p>Al guardar, la ficha avisa a Desarrollo web y a Jefatura. Lo que se deja vacío no bloquea la ficha, pero queda marcado: en la lista, cada producto muestra <b>qué le falta para cada canal</b> (por ejemplo «Amazon: faltan 2»), así nadie tiene que revisar un Excel.</p>
+<img src="capturas/catalogo.png" alt="Catálogo">
+<img src="capturas/ficha.png" alt="Ficha de producto con su avance" style="width:62%;display:block;margin:8px auto;break-inside:avoid">
+<div class="box">Cada producto creado o editado queda en el registro de actividad, con quién lo hizo y cuándo.</div>
+
+<h2 id="s4">4. Ventas: pedidos de WhatsApp</h2>
+<p>En la tienda, algunos productos se piden con el botón <b>«Pedir por WhatsApp»</b>. Al tocarlo, el panel crea un pedido con un <b>código</b> (por ejemplo ML-1074) y abre WhatsApp con un mensaje que ya lo incluye. Así se sabe qué producto pidió cada persona.</p>
+<img src="capturas/boton.png" alt="Botón de la tienda">
+<h3>Qué hace quien vende</h3>
+<ol><li>Entra en <b>Pedidos</b>. Un pedido que aparece como <b>«Tocó el botón»</b> todavía no tiene datos del cliente.</li>
+<li>Cuando el cliente escribe por WhatsApp, abra el pedido con el código que viene en su mensaje y toque <b>«Registrar mensaje recibido»</b>: anote nombre, teléfono y ciudad.</li>
+<li>Avance el pedido: <b>Cotizado</b> cuando le dio el precio y <b>«El cliente confirmó»</b> cuando acepta comprar.</li>
+<li>Si el cliente no compra, toque <b>«No compró»</b>. Queda guardado para los reportes.</li></ol>
+<img src="capturas/pedidos.png" alt="Lista de pedidos">
+<img src="capturas/detalle.png" alt="Detalle de un pedido">
+<div class="box">Quien vende <b>no registra los pagos</b>: eso lo hace Contabilidad. Así cada paso lo confirma una persona distinta.</div>
+
+<h2 id="s5">5. Seguimiento, clientes y email marketing</h2>
+<p><b>Seguimiento</b> muestra a quienes preguntaron hace más de 20 horas y todavía no pagaron. Es la lista de a quién volver a escribir.</p>
+<img src="capturas/seguimiento.png" alt="Seguimiento">
+<p><b>Clientes</b> se arma solo con cada pedido: cuántas veces compró cada persona y cuánto. También guarda su correo, de qué canal vino (WhatsApp o tienda web) y si <b>aceptó recibir correos</b>. Ese «Sí / No» se puede cambiar con un toque.</p>
+<p><b>Email marketing</b> permite escribir a los clientes desde la misma aplicación, con el correo de Merca Latino. Se elige a quiénes (todos los que aceptaron, los que compraron más de una vez, los de WhatsApp, los de la tienda web o los que no compran hace más de 7 días), se escribe el asunto y el mensaje, y se ve cómo lo recibirá el cliente. Con <b>{nombre}</b> el mensaje lleva el nombre de cada persona. Cada correo enviado queda en el historial y en el registro de actividad.</p>
+<img src="capturas/correos.png" alt="Email marketing">
+<div class="box"><b>Reglas:</b> solo reciben correo quienes tienen «Sí» en Clientes, y cada correo trae el enlace para darse de baja. Los compradores de Amazon y TikTok Shop se guardan para atender sus pedidos y no entran en estas listas, porque esas plataformas no lo permiten. En esta muestra no se envía ningún correo de verdad.</div>
+
+<h2 id="s6">6. Bodega: empacar, enviar e inventario</h2>
+<p>Bodega solo ve los pedidos <b>ya pagados</b>, sin precios.</p>
+<ol><li>Abra el pedido pagado y toque <b>«Marcar empacado»</b>. Las existencias bajan solas.</li>
+<li>Cuando salga el paquete, escriba el <b>número de guía</b> y toque <b>«Marcar enviado»</b>.</li></ol>
+<img src="capturas/bodega.png" alt="Pedidos para bodega">
+<p>En <b>Inventario</b> se ven todas las existencias, con aviso de los productos por agotarse. Use <b>+ Entrada</b> cuando llega mercadería y <b>− Salida</b> si algo se daña; cada movimiento queda anotado con su motivo y quién lo hizo.</p>
+<img src="capturas/inventario.png" alt="Inventario">
+
+<h2 id="s7">7. Contabilidad: cobros</h2>
+<ol><li>En <b>Cobros</b> están los pedidos confirmados que faltan por cobrar.</li>
+<li>Cuando llega el dinero, abra el pedido, elija la forma de pago (Zelle, transferencia, tarjeta o efectivo) y toque <b>«Registrar pago»</b>. Desde ese momento Bodega puede empacarlo.</li>
+<li>El botón <b>«Descargar para el contador»</b> entrega un archivo que abre Excel.</li></ol>
+<img src="capturas/cobros.png" alt="Cobros">
+
+<h2 id="s8">8. Jefatura: reportes, registro y usuarios</h2>
+<p><b>Reportes</b> muestra las ventas de los últimos 14 días, el recorrido de WhatsApp (cuántos tocaron el botón, escribieron, confirmaron y pagaron), las ventas por canal y los productos más vendidos. Cada gráfico tiene la opción «Ver como tabla».</p>
+<img src="capturas/reportes.png" alt="Reportes">
+<p>En <b>Usuarios y accesos</b> se crea a cada persona y se le asigna su área. Si alguien deja la empresa, se desactiva y ya no puede entrar.</p>
+<img src="capturas/usuarios.png" alt="Usuarios">
+
+<h3>Registro de actividad</h3><p>Jefatura ve quién hizo cada cosa y cuándo: tareas marcadas, productos creados, pedidos avanzados, existencias y usuarios. Se filtra por área y se descarga en Excel.</p>
+<img src="capturas/registro.png" alt="Registro de actividad">
+
+<h2 id="s9">9. Afiliados</h2>
+<p>Cada afiliado tiene su enlace y entra a una pantalla propia donde ve <b>solo sus ventas y su comisión</b>, sin datos de clientes. Jefatura y Contabilidad ven el resumen de todos.</p>
+<img src="capturas/afiliado.png" alt="Pantalla del afiliado">
+
+<h2 id="s10">10. Los estados de un pedido</h2>
+<table><tr><th>Estado</th><th>Qué significa</th><th>Quién lo cambia</th></tr>
+<tr><td>Tocó el botón</td><td>Alguien tocó «Pedir por WhatsApp» y todavía no se sabe quién es</td><td>Ventas</td></tr>
+<tr><td>Nuevo</td><td>Ya escribió; hay nombre y teléfono</td><td>Ventas</td></tr>
+<tr><td>Cotizado</td><td>Se le dio el precio y el envío</td><td>Ventas</td></tr>
+<tr><td>Confirmado</td><td>Dijo que sí compra; falta el pago</td><td>Ventas</td></tr>
+<tr><td>Pagado</td><td>El dinero llegó</td><td>Contabilidad</td></tr>
+<tr><td>Empacado</td><td>El pedido está listo; se descontó del inventario</td><td>Bodega</td></tr>
+<tr><td>Enviado</td><td>Salió con su número de guía</td><td>Bodega</td></tr>
+<tr><td>No compró</td><td>El cliente decidió no comprar</td><td>Ventas</td></tr></table>
+<p class="sub">Los pedidos de la tienda web entran ya como «Pagado», porque el cliente pagó en la tienda.</p>
+
+<h2 id="s11">11. Preguntas frecuentes</h2>
+<p><b>¿Se pierde algún pedido de WhatsApp?</b> Cada toque del botón queda registrado con su código. Si la persona nunca escribe, aparece como «Tocó el botón».</p>
+<p><b>¿Qué pasa si alguien escribe a WhatsApp sin usar el botón?</b> Se registra a mano como un pedido nuevo.</p>
+<p><b>¿Quién puede ver los precios y los datos de los clientes?</b> Bodega no ve precios, los afiliados no ven clientes, y solo Jefatura ve todo.</p>
+<p><b>¿Se pueden agregar áreas o funciones?</b> Sí. Se cotizan según lo que se necesite.</p>
+</body></html>
