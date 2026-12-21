@@ -109,16 +109,16 @@ const money=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,max
 const P=Object.fromEntries(CATALOGO.map(p=>[p[0],{id:p[0],n:p[1],pr:p[2],cat:p[3],c:p[4],img:p[5],url:p[6]}]));
 const PL=Object.values(P);
 const ROLES={admin:'Administración',ventas:'Ventas',bodega:'Bodega',conta:'Contabilidad',afil:'Afiliado',web:'Desarrollo web'};
-const NAV={admin:['hoy','inicio','pedidos','seguimiento','clientes','catalogo','inventario','cobros','afiliados','canales','whatsapp','registro','usuarios'],
- ventas:['hoy','pedidos','seguimiento','clientes'],bodega:['hoy','pedidos','catalogo','inventario'],conta:['hoy','inicio','pedidos','cobros','afiliados'],web:['hoy','catalogo'],afil:['misventas']};
-const TIT={hoy:'Hoy',catalogo:'Catálogo',registro:'Registro de actividad',inicio:'Reportes',pedidos:'Pedidos',seguimiento:'Seguimiento',clientes:'Clientes',inventario:'Inventario',cobros:'Cobros',afiliados:'Afiliados',canales:'Canales de venta',whatsapp:'WhatsApp',usuarios:'Usuarios y accesos',misventas:'Mis ventas'};
+const NAV={admin:['hoy','inicio','pedidos','seguimiento','clientes','correos','catalogo','inventario','cobros','afiliados','canales','whatsapp','registro','usuarios'],
+ ventas:['hoy','pedidos','seguimiento','clientes','correos'],bodega:['hoy','pedidos','catalogo','inventario'],conta:['hoy','inicio','pedidos','cobros','afiliados'],web:['hoy','catalogo'],afil:['misventas']};
+const TIT={hoy:'Hoy',catalogo:'Catálogo',registro:'Registro de actividad',inicio:'Reportes',pedidos:'Pedidos',seguimiento:'Seguimiento',clientes:'Clientes',correos:'Email marketing',inventario:'Inventario',cobros:'Cobros',afiliados:'Afiliados',canales:'Canales de venta',whatsapp:'WhatsApp',usuarios:'Usuarios y accesos',misventas:'Mis ventas'};
 const EST={clic:['Tocó el botón','',''],nuevo:['Nuevo','b'],cotizado:['Cotizado','w'],confirmado:['Confirmado','w'],pagado:['Pagado','g'],empacado:['Empacado','g'],enviado:['Enviado','g'],perdido:['No compró','r']};
 const NEXT={clic:['nuevo','Registrar mensaje recibido',['admin','ventas']],nuevo:['cotizado','Marcar cotizado',['admin','ventas']],cotizado:['confirmado','El cliente confirmó',['admin','ventas']],
  confirmado:['pagado','Registrar pago',['admin','conta']],pagado:['empacado','Marcar empacado',['admin','bodega']],empacado:['enviado','Marcar enviado',['admin','bodega']]};
 const PAGADOS=['pagado','empacado','enviado'];
 const AFIL=[['AF01','Ana Torres'],['AF02','Luis Mejía'],['AF03','Carla Ruiz']];
 const COM=0.10;
-const KEY='mlpanel-muestra-4';
+const KEY='mlpanel-muestra-5';
 let S, U=null, view='hoy', F={estado:'todos',q:'',inv:'todos',iq:'',cq:'',rr:'todos'};
 
 function seed(){
@@ -157,7 +157,7 @@ function extras(s){
   mk('N-3','P-003','Chocolate de mesa 500 g (ejemplo)','Abarrotes','enviado',2,{desc:'Chocolate en tablillas para preparar en casa.',comp:'Cacao, azúcar.',uso:'Disolver en leche caliente.',rec:'Conservar en un lugar fresco y seco.',med1:'3.7 x 5.7 in',peso1:'1.1 lb',ml1:8.99,ml2:16.99,am1:10.49,tt1:9.49,origen:'Ecuador',corta:'Chocolate de mesa en tablillas.',etiq:'chocolate, cacao',cam:'Alimentos > Chocolate',vin:'Cacao ecuatoriano\nTablillas fáciles de disolver\nSin conservantes\nRinde 12 tazas\nPara preparar en casa',kw:'chocolate de mesa, cacao ecuador',ctt:'Alimentos y bebidas > Chocolate',ttt:'Chocolate de mesa ecuatoriano 500 g'}),
   mk('N-2','P-002','Té de manzanilla x 20 sobres (ejemplo)','Café y té','enviado',3,{desc:'Infusión de manzanilla en sobres.',med1:'3 x 4 in',peso1:'0.3 lb',ml1:4.99,origen:'Ecuador',corta:'Infusión de manzanilla.'}),
   mk('N-1','P-001','Aceite de coco 16 oz (ejemplo)','Cuidado personal','pagina',27,{desc:'Aceite de coco de uso cosmético.',comp:'Aceite de coco prensado en frío.',uso:'Uso externo.',contra:'No ingerir.',med1:'3 x 4 in',peso1:'1.2 lb',ml1:12.5,am1:13.99,upc:'012345678905',origen:'Filipinas'})];
- s.np=4; s.nt=7; s.edit={};
+ s.np=4; s.nt=7; s.edit={}; s.cons={}; s.correos=[];
  s.tareas=[
   {id:'T1',para:'web',texto:'Crear la página de «Chocolate de mesa 500 g (ejemplo)»',ref:'N-3',tipo:'pagina',f:t(2),hecha:0},
   {id:'T2',para:'web',texto:'Crear la página de «Té de manzanilla x 20 sobres (ejemplo)»',ref:'N-2',tipo:'pagina',f:t(3),hecha:0},
@@ -193,6 +193,11 @@ function hbars(rows,fmt){const m=Math.max(1,...rows.map(r=>r[1]));return rows.ma
 const tabla=(h,rows)=>`<details><summary>Ver como tabla</summary><div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div></details>`;
 const head=(t,sub,right='')=>`<div class="top"><div><h2>${t}</h2><p class="sub">${sub}</p></div><div class="row">${right}</div></div>`;
 
+const AUDS={todos:'Todos los que aceptaron',rec:'Compraron 2 o más veces',wa:'Por WhatsApp',web:'Por la tienda web',inac:'Sin comprar hace más de 7 días'};
+const quita=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z ]/g,'').trim().replace(/ +/g,'.');
+function CL(){const m={};S.orders.filter(o=>o.cliente).forEach(o=>{const c=m[o.tel]??={n:o.cliente,tel:o.tel,ciudad:o.ciudad,canal:o.canal,k:0,t:0,u:o.fecha,mail:quita(o.cliente)+'@ejemplo.com'};c.k++;if(PAGADOS.includes(o.estado))c.t+=o.total;if(o.fecha>c.u)c.u=o.fecha});
+ return Object.values(m).map(c=>({...c,ok:S.cons[c.tel]??((c.tel.replace(/\D/g,'').split('').reduce((a,d)=>a+ +d,0))%4!==0)})).sort((a,b)=>b.t-a.t)}
+const AUD=(l,k)=>l.filter(c=>c.ok&&(k==='todos'||(k==='rec'&&c.k>=2)||(k==='wa'&&c.canal==='WhatsApp')||(k==='web'&&c.canal==='Web')||(k==='inac'&&Date.now()-new Date(c.u)>7*864e5)));
 const VIEWS={
 hoy(){
  const mias=U.rol==='admin'?S.tareas.filter(t=>!t.hecha):S.tareas.filter(t=>!t.hecha&&t.para===U.rol);
@@ -251,9 +256,25 @@ seguimiento(){
  const l=pendientes().sort((a,b)=>a.fecha.localeCompare(b.fecha));
  return head('Seguimiento','Personas que mostraron interés hace más de 20 horas y no han pagado')+`<div class="card">${tablaPedidos(l)}<p class="sub">«Tocó el botón» sin datos significa que no llegó a escribir: sirve para saber qué productos interesan y no se compran.</p></div>`},
 clientes(){
- const m={};S.orders.filter(o=>o.cliente).forEach(o=>{const c=m[o.tel]??={n:o.cliente,tel:o.tel,ciudad:o.ciudad,k:0,t:0,u:o.fecha};c.k++;if(PAGADOS.includes(o.estado))c.t+=o.total;if(o.fecha>c.u)c.u=o.fecha});
- const l=Object.values(m).sort((a,b)=>b.t-a.t);
- return head('Clientes',l.length+' clientes · se crean solos con cada pedido')+`<div class="card tw"><table><tr><th>Cliente</th><th>Teléfono</th><th>Ciudad</th><th class="n">Pedidos</th><th class="n">Comprado</th><th>Último</th></tr>${l.map(c=>`<tr><td>${esc(c.n)}</td><td>${esc(c.tel)}</td><td>${esc(c.ciudad)}</td><td class="n">${c.k}</td><td class="n">${money(c.t)}</td><td>${fecha(c.u)}</td></tr>`).join('')}</table></div>`},
+ const l=CL(), ok=l.filter(c=>c.ok).length;
+ const bt=['admin','ventas'].includes(U.rol)?'<button class="p" data-nav="correos">Enviar un correo</button>':'';
+ return head('Clientes',l.length+' clientes · se crean solos con cada pedido · '+ok+' aceptan recibir correos',bt)+`<div class="card tw"><table><tr><th>Cliente</th><th>Correo</th><th>Teléfono</th><th>Ciudad</th><th>Origen</th><th class="n">Pedidos</th><th class="n">Comprado</th><th>Último</th><th>Acepta correos</th></tr>${l.map(c=>`<tr><td>${esc(c.n)}</td><td>${esc(c.mail)}</td><td>${esc(c.tel)}</td><td>${esc(c.ciudad)}</td><td>${c.canal}</td><td class="n">${c.k}</td><td class="n">${money(c.t)}</td><td>${fecha(c.u)}</td><td><button class="s ${c.ok?'on':''}" data-a="acepta" data-v="${esc(c.tel)}">${c.ok?'Sí':'No'}</button></td></tr>`).join('')}</table><p class="sub">Solo se mandan correos a quienes tienen «Sí». El cliente puede darse de baja desde el propio correo. Compradores de Amazon y TikTok Shop se guardan para atender sus pedidos y no entran en las listas de correo.</p></div>`},
+correos(){
+ const M=F.mail??={aud:'todos',asu:'',msg:'Hola {nombre},\n\nGracias por comprar en Merca Latino. Esta semana tenemos productos nuevos que te pueden gustar.\n\nEscríbenos por WhatsApp y te ayudamos con tu pedido.\n\nMerca Latino'};
+ const l=CL(), dest=AUD(l,M.aud), ej=dest[0]||l[0];
+ const pv=txt=>esc(txt.replace(/\{nombre\}/g,(ej?ej.n:'María').split(' ')[0]));
+ const hist=S.correos;
+ return head('Email marketing','Correos desde la misma aplicación, con el correo de Merca Latino, solo a clientes que aceptaron recibirlos')+
+ `<div class="grid"><div class="kpi"><span>Clientes guardados</span><b>${l.length}</b></div><div class="kpi"><span>Aceptan correos</span><b>${l.filter(c=>c.ok).length}</b></div><div class="kpi"><span>Correos enviados</span><b>${hist.length}</b></div></div>
+ <div class="grid two"><div class="card"><h3>Nuevo correo</h3>
+ <div class="f"><label>¿A quiénes?</label><div class="chips">${Object.entries(AUDS).map(([k,v])=>`<button class="s ${M.aud===k?'on':''}" data-a="aud" data-v="${k}">${v} (${AUD(l,k).length})</button>`).join('')}</div></div>
+ <div class="f"><label>Asunto</label><input id="m_asu" value="${esc(M.asu)}" placeholder="Ej.: Novedades de esta semana"></div>
+ <div class="f"><label>Mensaje <span class="sub">(escriba {nombre} para poner el nombre de cada cliente)</span></label><textarea id="m_msg" rows="8">${esc(M.msg)}</textarea></div>
+ <div class="row"><button class="p" data-a="enviarCorreo">Enviar a ${dest.length} cliente${dest.length===1?'':'s'}</button></div>
+ <p class="sub">En esta muestra no se envía ningún correo de verdad.</p></div>
+ <div class="card"><h3>Así lo recibe el cliente</h3><div class="bubble"><b>De:</b> Merca Latino &lt;correos@mercalatino.shop&gt;<br><b>Para:</b> ${ej?esc(ej.mail):''}<br><b>Asunto:</b> ${esc(M.asu||'(sin asunto)')}<hr style="border:0;border-top:1px solid #ddd;margin:8px 0">${pv(M.msg).replace(/\n/g,'<br>')}<hr style="border:0;border-top:1px solid #ddd;margin:8px 0"><span class="sub">Si no quiere recibir más correos, <u>darse de baja aquí</u>.</span></div>
+ <p class="sub">Cada correo incluye el enlace para darse de baja. Los clientes que no aceptaron no reciben nada.</p></div></div>
+ <div class="card tw"><h3>Correos enviados</h3>${hist.length?`<table><tr><th>Fecha</th><th>Asunto</th><th>Para</th><th class="n">Clientes</th><th>Lo envió</th></tr>${hist.map(h=>`<tr><td>${fecha(h.f)}</td><td>${esc(h.asu)}</td><td>${esc(AUDS[h.aud])}</td><td class="n">${h.n}</td><td>${esc(h.por)}</td></tr>`).join('')}</table>`:'<p class="sub">Todavía no se ha enviado ninguno.</p>'}</div>`},
 inventario(){
  let l=PL; if(F.inv==='bajo') l=l.filter(low); const q=F.iq.toLowerCase(); if(q) l=l.filter(p=>p.n.toLowerCase().includes(q));
  l=[...l].sort((a,b)=>S.stock[a.id]-S.stock[b.id]);
@@ -438,6 +459,10 @@ const A={
   S.stock[id]+=s*q;S.mov.unshift({f:new Date().toISOString(),p:id,q:s*q,m:$('#mm').value,u:U.n});reg((s>0?'Registró una entrada de ':'Registró una salida de ')+q+' × «'+P[id].n+'»');save();cerrar();render()},
  onoff:id=>{const u=S.users.find(x=>x.id===id);u.on=u.on?0:1;reg((u.on?'Activó':'Desactivó')+' al usuario '+u.n);save();render();toast(u.on?'Usuario activado':'Usuario desactivado: ya no puede entrar')},
  nuevoU:()=>{const n=$('#un').value.trim(),m=$('#um').value.trim(); if(!n||!/.+@.+\..+/.test(m)) return toast('Escriba nombre y un correo válido'); S.users.push({id:'u'+Date.now(),n,mail:m,rol:$('#ur').value,on:1});reg('Creó el usuario '+n+' ('+ROLES[$('#ur').value]+')');save();render();toast('Usuario creado')},
+ acepta:v=>{const c=CL().find(x=>x.tel===v);S.cons[v]=!c.ok;reg((c.ok?'Marcó que no acepta correos a ':'Marcó que acepta correos a ')+c.n);save();render()},
+ aud:v=>{F.mail.asu=$('#m_asu').value;F.mail.msg=$('#m_msg').value;F.mail.aud=v;render()},
+ enviarCorreo:()=>{const M=F.mail;M.asu=$('#m_asu').value.trim();M.msg=$('#m_msg').value.trim();const n=AUD(CL(),M.aud).length;if(!M.asu||!M.msg)return toast('Escriba el asunto y el mensaje');if(!n)return toast('No hay clientes que acepten en este grupo');
+  S.correos.unshift({f:new Date().toISOString(),asu:M.asu,aud:M.aud,n,por:U.n});reg('Envió el correo «'+M.asu+'» a '+n+' clientes');M.asu='';save();render();toast('Muestra: así quedaría enviado a '+n+' clientes. No se mandó nada de verdad.')},
  csv:()=>{const q=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
   const rows=[['Código','Fecha','Canal','Cliente','Teléfono','Productos','Total','Estado','Forma de pago'],...S.orders.map(o=>[o.id,o.fecha.slice(0,10),o.canal,o.cliente,o.tel,itemsTxt(o),o.total.toFixed(2),EST[o.estado][0],o.pago])];
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}));a.download='pedidos-muestra.csv';a.click()}
